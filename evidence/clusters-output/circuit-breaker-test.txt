@@ -1,0 +1,16 @@
+Envoy Circuit Breaker and Overflow Test
+Date: December 2, 2026
+
+Load test:
+Total requests: 20
+Concurrent workers: 10
+HTTP 200: 1
+HTTP 429: 15
+HTTP 503: 4
+
+Gateway overflow statistics:
+upstream_cx_overflow: 1
+upstream_rq_pending_overflow: 4
+upstream_rq_retry_overflow: 0
+
+Result: Envoy circuit breakers limited concurrent upstream requests. Four pending-request overflows corresponded to the four HTTP 503 responses.

@@ -1,0 +1,13 @@
+Envoy Retry Test
+Date: December 2, 2026
+
+Test endpoint: /api/fail?code=500
+Final HTTP response: 500
+
+Retry statistics:
+upstream_rq_retry: 2
+upstream_rq_retry_backoff_exponential: 2
+upstream_rq_retry_success: 0
+upstream_rq_retry_limit_exceeded: 1
+
+Result: Envoy attempted two retries after receiving HTTP 500. The retry limit was reached, and the final response remained HTTP 500.

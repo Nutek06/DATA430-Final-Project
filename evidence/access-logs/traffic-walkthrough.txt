@@ -1,0 +1,8 @@
+TRAFFIC WALKTHROUGH - December 11, 2026
+
+GATEWAY:
+{"method":"GET","backend_instance":"backend-1","upstream_host":"172.19.0.7:15001","duration_ms":381,"path":"/api/tables","start_time":"2026-12-11T18:45:24.245Z","response_flags":"-","response_code":200}
+{"method":"GET","duration_ms":179,"backend_instance":"backend-2","upstream_host":"172.19.0.8:15002","start_time":"2026-12-11T18:45:56.138Z","response_code":200,"response_flags":"-","path":"/api/tables"}
+
+SIDECAR 2:
+{"response_code":200,"start_time":"2026-12-11T18:45:56.140Z","backend_instance":"backend-2","response_flags":"-","method":"GET","path":"/api/tables","upstream_host":"172.19.0.5:8000","duration_ms":177}

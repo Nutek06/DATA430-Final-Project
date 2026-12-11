@@ -1,0 +1,9 @@
+Rate Limiting Test
+Date: December 2, 2026
+
+Gateway: http://localhost:10000
+Total requests: 10
+Successful requests: 6 (HTTP 200)
+Rate-limited requests: 4 (HTTP 429)
+
+Result: Envoy local rate limiting successfully blocked requests after the token bucket limit was reached.

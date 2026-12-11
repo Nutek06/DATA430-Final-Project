@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+asyncpg
+pyspark==3.5.3
+pydantic

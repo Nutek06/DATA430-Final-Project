@@ -1,0 +1,36 @@
+{
+  "total_requests": 4,
+  "status_counts": {
+    "200": 4
+  },
+  "backend_counts": {
+    "backend-1": 2,
+    "backend-2": 2
+  },
+  "requests": [
+    {
+      "request": 1,
+      "status": 200,
+      "backend": "backend-1",
+      "duration_ms": 52.68
+    },
+    {
+      "request": 2,
+      "status": 200,
+      "backend": "backend-1",
+      "duration_ms": 10.13
+    },
+    {
+      "request": 3,
+      "status": 200,
+      "backend": "backend-2",
+      "duration_ms": 29.42
+    },
+    {
+      "request": 4,
+      "status": 200,
+      "backend": "backend-2",
+      "duration_ms": 49.11
+    }
+  ]
+}

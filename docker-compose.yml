@@ -1,0 +1,83 @@
+
+services:
+  backend:
+    build:
+      context: ./service
+      dockerfile: Dockerfile
+    container_name: data430_final_backend
+    env_file:
+      - ../DATA430_Project2/.env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      SPARK_MASTER: spark://spark-master:7077
+      BACKEND_INSTANCE: backend-1
+    expose:
+      - "8000"
+    networks:
+      - project2_network
+
+  backend2:
+    build:
+      context: ./service
+      dockerfile: Dockerfile
+    container_name: data430_final_backend_2
+    env_file:
+      - ../DATA430_Project2/.env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      SPARK_MASTER: spark://spark-master:7077
+      BACKEND_INSTANCE: backend-2
+    expose:
+      - "8000"
+    networks:
+      - project2_network
+
+  sidecar1:
+    image: envoyproxy/envoy:v1.31-latest
+    container_name: data430_sidecar_1
+    command: ["-c", "/etc/envoy/envoy.yaml", "--log-level", "info"]
+    volumes:
+      - ./envoy/sidecar-1.yaml:/etc/envoy/envoy.yaml:ro
+    ports:
+      - "15001:15001"
+      - "9902:9902"
+    depends_on:
+      - backend
+    networks:
+      - project2_network
+
+  sidecar2:
+    image: envoyproxy/envoy:v1.31-latest
+    container_name: data430_sidecar_2
+    command: ["-c", "/etc/envoy/envoy.yaml", "--log-level", "info"]
+    volumes:
+      - ./envoy/sidecar-2.yaml:/etc/envoy/envoy.yaml:ro
+    ports:
+      - "15002:15002"
+      - "9903:9903"
+    depends_on:
+      - backend2
+    networks:
+      - project2_network
+
+  gateway:
+    image: envoyproxy/envoy:v1.31-latest
+    container_name: data430_gateway
+    command: ["-c", "/etc/envoy/envoy.yaml", "--log-level", "info"]
+    volumes:
+      - ./envoy/gateway.yaml:/etc/envoy/envoy.yaml:ro
+    ports:
+      - "10000:10000"
+      - "9901:9901"
+    depends_on:
+      - sidecar1
+      - sidecar2
+    networks:
+      - project2_network
+
+networks:
+  project2_network:
+    external: true
+    name: data430_project2_default

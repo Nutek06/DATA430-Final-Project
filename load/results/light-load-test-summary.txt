@@ -1,0 +1,20 @@
+Envoy Light Load Test
+Date: December 2, 2026
+
+Total requests: 4
+Successful requests: 4
+Failed requests: 0
+
+Backend distribution:
+Backend 1: 2 requests
+Backend 2: 2 requests
+
+HTTP responses: All 200
+
+Response times:
+Request 1: 52.68 ms
+Request 2: 10.13 ms
+Request 3: 29.42 ms
+Request 4: 49.11 ms
+
+Result: All four requests completed successfully. Envoy distributed traffic across both backend instances.

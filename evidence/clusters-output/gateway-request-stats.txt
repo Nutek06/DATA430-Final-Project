@@ -1,0 +1,30 @@
+cluster.sidecar_cluster.external.upstream_rq_200: 4
+cluster.sidecar_cluster.external.upstream_rq_2xx: 4
+cluster.sidecar_cluster.external.upstream_rq_completed: 4
+cluster.sidecar_cluster.upstream_rq_0rtt: 0
+cluster.sidecar_cluster.upstream_rq_200: 4
+cluster.sidecar_cluster.upstream_rq_2xx: 4
+cluster.sidecar_cluster.upstream_rq_active: 0
+cluster.sidecar_cluster.upstream_rq_cancelled: 0
+cluster.sidecar_cluster.upstream_rq_completed: 4
+cluster.sidecar_cluster.upstream_rq_maintenance_mode: 0
+cluster.sidecar_cluster.upstream_rq_max_duration_reached: 0
+cluster.sidecar_cluster.upstream_rq_pending_active: 0
+cluster.sidecar_cluster.upstream_rq_pending_failure_eject: 0
+cluster.sidecar_cluster.upstream_rq_pending_overflow: 0
+cluster.sidecar_cluster.upstream_rq_pending_total: 2
+cluster.sidecar_cluster.upstream_rq_per_try_idle_timeout: 0
+cluster.sidecar_cluster.upstream_rq_per_try_timeout: 0
+cluster.sidecar_cluster.upstream_rq_retry: 0
+cluster.sidecar_cluster.upstream_rq_retry_backoff_exponential: 0
+cluster.sidecar_cluster.upstream_rq_retry_backoff_ratelimited: 0
+cluster.sidecar_cluster.upstream_rq_retry_limit_exceeded: 0
+cluster.sidecar_cluster.upstream_rq_retry_overflow: 0
+cluster.sidecar_cluster.upstream_rq_retry_success: 0
+cluster.sidecar_cluster.upstream_rq_rx_reset: 0
+cluster.sidecar_cluster.upstream_rq_timeout: 0
+cluster.sidecar_cluster.upstream_rq_total: 4
+cluster.sidecar_cluster.upstream_rq_tx_reset: 0
+cluster.sidecar_cluster.external.upstream_rq_time: P0(nan,3) P25(nan,3.033333333333333) P50(nan,3.066666666666667) P75(nan,3.1) P90(nan,4.06) P95(nan,4.08) P99(nan,4.096) P99.5(nan,4.098) P99.9(nan,4.0996) P100(nan,4.1)
+cluster.sidecar_cluster.upstream_rq_time: P0(nan,3) P25(nan,3.033333333333333) P50(nan,3.066666666666667) P75(nan,3.1) P90(nan,4.06) P95(nan,4.08) P99(nan,4.096) P99.5(nan,4.098) P99.9(nan,4.0996) P100(nan,4.1)
+

@@ -1,0 +1,15 @@
+Envoy Timeout Test
+Date: December 2, 2026
+
+Test endpoint: /api/slow?seconds=15
+Final HTTP response: 504 Gateway Timeout
+
+Gateway settings:
+Route timeout: 30 seconds
+Per-try timeout: 10 seconds
+Maximum retries: 2
+
+Timeout statistics:
+upstream_rq_timeout: 1
+
+Result: Envoy recorded an upstream timeout and returned HTTP 504 for the slow request.

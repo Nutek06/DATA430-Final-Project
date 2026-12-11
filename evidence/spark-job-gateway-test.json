@@ -1,0 +1,9 @@
+{
+  "test": "Gateway Spark job status",
+  "job_id": "08e7da74-44a9-491f-9b8a-3855b536ffe8",
+  "status": "completed",
+  "result": {
+    "sum": 15
+  },
+  "observation": "A previous Gateway request successfully returned this result. A subsequent request returned Job not found, indicating intermittent backend-local job state."
+}
