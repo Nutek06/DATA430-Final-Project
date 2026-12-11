@@ -281,3 +281,15 @@ The integration with PostgreSQL and Apache Spark also demonstrates how backend s
 Through implementation and testing, this project provided practical experience with API Gateway architecture, Docker, backend integration, service monitoring, and reliability.
 
 Overall, the project demonstrates how Envoy Proxy can help improve the reliability, availability, and management of backend services.
+## 11. Known Limitations
+
+The following limitations were identified during final validation:
+
+1. **Spark job status:** Job records are stored in each backend instance's in-memory dictionary. Because the Gateway distributes requests between backend instances, a job-status request may return "Job not found" when routed to a different instance.
+
+2. **Sidecar network configuration:** The implementation uses separate Docker containers and internal Docker networking. The exact shared-network-namespace and loopback-binding requirement described in the project specification was not demonstrated.
+
+3. **Performance comparison:** A comparable one-backend versus two-backend performance test was not completed. Therefore, the project does not claim a measured performance improvement from adding the second backend.
+
+These limitations are documented transparently as opportunities for future improvement.
+
